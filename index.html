@@ -219,8 +219,8 @@
           <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 text-xs text-amber-950 flex items-start gap-2.5">
             <i data-lucide="key-round" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
             <div>
-              <p class="font-bold">Akses Khusus Kepala Laboratorium:</p>
-              <p class="mt-0.5">Gunakan Username <code class="bg-white px-1.5 py-0.5 rounded border border-amber-300 font-bold">Kepala Lab</code> untuk membuka akses penuh &amp; panel verifikasi peminjaman ruang/alat.</p>
+              <p class="font-bold">Akses Pengelola &amp; Anggaran RKAM:</p>
+              <p class="mt-0.5">Gunakan Username <code class="bg-white px-1.5 py-0.5 rounded border border-amber-300 font-bold">Kepala Lab</code> atau akun <code class="bg-white px-1.5 py-0.5 rounded border border-amber-300 font-bold">Laboran</code> untuk membuka menu <strong>RKAM 2026/2027</strong> &amp; pengelolaan administrasi lab.</p>
             </div>
           </div>
 
@@ -248,6 +248,7 @@
               <label class="block text-xs font-bold text-army-800 mb-1">Jenis Akun *</label>
               <select id="reg-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-army-300 bg-white text-sm text-army-900 focus:border-army-700 outline-none">
                 <option value="Guru">Guru</option>
+                <option value="Laboran">Laboran (Akses RKAM &amp; Lab)</option>
                 <option value="Siswa">Siswa</option>
                 <option value="Tamu">Tamu</option>
               </select>
@@ -355,6 +356,10 @@
             <i data-lucide="microscope" class="w-4 h-4"></i>
             <span>Inventaris KIR &amp; Bahan</span>
           </button>
+          <button onclick="switchTab('rkam')" data-nav="rkam" id="nav-tab-rkam" class="hidden nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            <span>RKAM 2026/2027</span>
+          </button>
           <button onclick="switchTab('gallery')" data-nav="gallery" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
             <i data-lucide="images" class="w-4 h-4"></i>
             <span>Galeri Kegiatan</span>
@@ -389,6 +394,9 @@
         </button>
         <button onclick="switchTab('inventory'); toggleMobileNav()" data-nav="inventory" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
           <i data-lucide="microscope" class="w-4 h-4"></i> Inventaris Alat (76 KIR) &amp; Bahan
+        </button>
+        <button onclick="switchTab('rkam'); toggleMobileNav()" data-nav="rkam" id="mobile-tab-rkam" class="hidden nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
+          <i data-lucide="wallet" class="w-4 h-4"></i> RKAM &amp; Realisasi Anggaran 2026/2027
         </button>
         <button onclick="switchTab('gallery'); toggleMobileNav()" data-nav="gallery" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
           <i data-lucide="images" class="w-4 h-4"></i> Galeri Dokumentasi Lab
@@ -444,6 +452,33 @@
             </div>
           </div>
           <div class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-sage/15 blur-2xl pointer-events-none"></div>
+        </div>
+
+        <!-- RINGKASAN CEPAT RKAM KHUSUS KEPALA LAB & LABORAN -->
+        <div id="dashboard-rkam-widget" class="hidden bento-card rounded-3xl p-5 sm:p-6 border-2 border-emerald-600/50 bg-gradient-to-r from-army-50 via-white to-emerald-50/70">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-army-800 text-sage-light flex items-center justify-center shadow-md shrink-0">
+                <i data-lucide="wallet" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-army-800 text-white">Akses Khusus Kepala Lab &amp; Laboran</span>
+                  <span id="dash-rkam-progress-badge" class="text-xs font-bold text-emerald-800">0% Terserap</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-extrabold text-army-900 mt-0.5">Realisasi Anggaran RKAM Lab IPA TP 2026/2027</h3>
+                <p class="text-xs text-army-700 mt-0.5">
+                  Total Pagu: <strong id="dash-rkam-total">Rp 69.760.000</strong> •
+                  Terpakai: <strong id="dash-rkam-spent" class="text-amber-700">Rp 0</strong> •
+                  Sisa Anggaran: <strong id="dash-rkam-remaining" class="text-emerald-700">Rp 69.760.000</strong>
+                </p>
+              </div>
+            </div>
+            <button onclick="switchTab('rkam')" class="inline-flex items-center justify-center gap-2 bg-army-800 hover:bg-army-700 text-white text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-sm shrink-0 transition">
+              <i data-lucide="check-square" class="w-4 h-4"></i>
+              <span>Kelola &amp; Centang Realisasi RKAM</span>
+            </button>
+          </div>
         </div>
 
         <!-- PANEL KHUSUS KEPALA LAB: VERIFIKASI PEMINJAMAN RUANG & ALAT -->
@@ -1163,6 +1198,123 @@
       </section>
 
       <!-- ========================================================= -->
+      <!-- TAB 4B: RKAM LAB IPA & GREENHOUSE (KEPALA LAB & LABORAN)  -->
+      <!-- ========================================================= -->
+      <section id="tab-rkam" class="tab-section hidden space-y-6">
+        <!-- Header & Summary Cards -->
+        <div class="bento-card rounded-3xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-army-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-white bg-army-800 px-3 py-0.5 rounded-full">
+                  Akses Terbatas: Kepala Lab &amp; Laboran
+                </span>
+                <span class="text-xs font-bold text-army-700">Tahun Pelajaran 2026 / 2027</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-army-900 mt-1.5">
+                Rencana Kegiatan dan Anggaran Madrasah (RKAM) — Lab IPA
+              </h2>
+              <p class="text-xs sm:text-sm text-army-600 mt-0.5">
+                Centang item yang sudah dibelanjakan/terlaksana atau klik <strong>Edit Realisasi</strong> untuk menyesuaikan nominal aktual sehingga sisa anggaran terpantau otomatis.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openRkamAddModal()" class="inline-flex items-center gap-1.5 bg-army-800 hover:bg-army-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Pos Anggaran
+              </button>
+              <button onclick="exportRkamCSV()" class="inline-flex items-center gap-1.5 bg-army-100 hover:bg-army-200 text-army-900 border border-army-300 text-xs font-bold px-3.5 py-2.5 rounded-xl transition">
+                <i data-lucide="download" class="w-4 h-4"></i> Ekspor CSV
+              </button>
+              <button onclick="printRkamReport()" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Laporan RKAM
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Kartu Saldo & Realisasi Anggaran -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-army-900 text-white shadow-md">
+              <div class="flex items-center justify-between text-xs text-sage-light font-bold uppercase tracking-wider">
+                <span>Total Pagu RKAM</span>
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+              </div>
+              <p id="rkam-kpi-pagu" class="text-xl sm:text-2xl font-extrabold mt-2">Rp 69.760.000</p>
+              <p class="text-[11px] text-army-200 mt-1">Ajuan Fix TP 2026 - 2027</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950">
+              <div class="flex items-center justify-between text-xs text-amber-800 font-bold uppercase tracking-wider">
+                <span>Sudah Terealisasi</span>
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+              </div>
+              <p id="rkam-kpi-spent" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-2">Rp 0</p>
+              <p id="rkam-kpi-percent" class="text-[11px] text-amber-800 font-semibold mt-1">0% dari total pagu</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950">
+              <div class="flex items-center justify-between text-xs text-emerald-800 font-bold uppercase tracking-wider">
+                <span>Sisa Anggaran Tersedia</span>
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+              </div>
+              <p id="rkam-kpi-remaining" class="text-xl sm:text-2xl font-extrabold text-emerald-800 mt-2">Rp 69.760.000</p>
+              <p id="rkam-kpi-selisih" class="text-[11px] text-emerald-700 font-semibold mt-1">Saldo siap digunakan</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-army-50 border border-army-200 text-army-900">
+              <div class="flex items-center justify-between text-xs text-army-700 font-bold uppercase tracking-wider">
+                <span>Progres Kegiatan</span>
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </div>
+              <p id="rkam-kpi-items" class="text-xl sm:text-2xl font-extrabold mt-2">0 / 38 Item</p>
+              <div class="w-full h-2 bg-army-200 rounded-full mt-2 overflow-hidden">
+                <div id="rkam-progress-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Kategori RKAM (A, B, C, D) & Pencarian -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setRkamCategory('ALL')" data-rkam-cat="ALL" class="rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-army-800 text-white shadow-sm transition">
+                Semua Pos (Rp 69.760.000)
+              </button>
+              <button onclick="setRkamCategory('A')" data-rkam-cat="A" class="rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-army-800 border border-army-200 hover:bg-army-50 transition">
+                A. Media &amp; Alat IPA
+              </button>
+              <button onclick="setRkamCategory('B')" data-rkam-cat="B" class="rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-army-800 border border-army-200 hover:bg-army-50 transition">
+                B. Greenhouse &amp; Kolam
+              </button>
+              <button onclick="setRkamCategory('C')" data-rkam-cat="C" class="rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-army-800 border border-army-200 hover:bg-army-50 transition">
+                C. Perawatan &amp; Inventaris
+              </button>
+              <button onclick="setRkamCategory('D')" data-rkam-cat="D" class="rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-army-800 border border-army-200 hover:bg-army-50 transition">
+                D. Pembelajaran Luar Kelas (PLK)
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+              <div class="sm:col-span-8 relative">
+                <i data-lucide="search" class="w-4 h-4 text-army-500 absolute left-3.5 top-3"></i>
+                <input type="text" id="search-rkam" oninput="renderRkamBoard()" placeholder="Cari nama barang/kegiatan RKAM (misal: Timbangan, Bibit Ikan, Ecogreen Park, ATK)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-army-300 bg-white text-xs sm:text-sm text-army-900 focus:border-army-700 outline-none" />
+              </div>
+              <div class="sm:col-span-4">
+                <select id="filter-rkam-status" onchange="renderRkamBoard()" class="w-full rounded-xl border border-army-300 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-army-900 focus:border-army-700 outline-none">
+                  <option value="ALL">Semua Status Realisasi</option>
+                  <option value="PENDING">Belum Terlaksana (Sisa Pagu)</option>
+                  <option value="DONE">Sudah Terlaksana (Tercatat)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Interaktif Item RKAM Per Kategori -->
+          <div id="rkam-cards-container" class="space-y-6">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
       <!-- TAB 5: GALERI KEGIATAN LAB IPA & GREENHOUSE               -->
       <!-- ========================================================= -->
       <section id="tab-gallery" class="tab-section hidden space-y-6">
@@ -1313,26 +1465,92 @@
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin Kode
                   </button>
                 </div>
-                <pre id="apps-script-snippet" class="bg-army-900 text-sage-light p-3.5 rounded-xl text-[11px] leading-relaxed overflow-x-auto max-h-52 font-mono">function doGet(e) {
+                <pre id="apps-script-snippet" class="bg-army-900 text-sage-light p-3.5 rounded-xl text-[11px] leading-relaxed overflow-x-auto max-h-52 font-mono">function formatCellDate(val) {
+  if (!val) return '';
+  if (Object.prototype.toString.call(val) === '[object Date]') {
+    return Utilities.formatDate(val, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  }
+  return String(val).split('T')[0];
+}
+
+function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheetUsers = ss.getSheetByName('Master_Akun_Pengguna');
   var sheetBkg = ss.getSheetByName('Jadwal_Peminjaman_Ruang');
-  var sheetK3 = ss.getSheetByName('Log_Kerusakan_K3');
+  var sheetDtlAlat = ss.getSheetByName('Detail_Alat_Dipinjam');
+  var sheetDtlBahan = ss.getSheetByName('Detail_Bahan_Dipakai');
+  var sheetAlat = ss.getSheetByName('Master_Alat');
+  var sheetBahan = ss.getSheetByName('Master_Bahan');
+  var sheetJrn = ss.getSheetByName('Jurnal_Pemakaian_Lab');
 
-  var users = sheetUsers ? sheetUsers.getDataRange().getValues().slice(1).map(function(r) {
-    return { id: r[0], username: String(r[1]), password: String(r[2]), fullName: r[3], role: r[4], email: r[5], createdAt: r[6], status: r[7] };
+  var toolNameMap = {};
+  if (sheetAlat) {
+    sheetAlat.getDataRange().getValues().slice(1).forEach(function(r) {
+      toolNameMap[String(r[0])] = r[2];
+    });
+  }
+
+  var reagentMap = {};
+  if (sheetBahan) {
+    sheetBahan.getDataRange().getValues().slice(1).forEach(function(r) {
+      reagentMap[String(r[0])] = { nama: r[1], satuan: r[3] };
+    });
+  }
+
+  var toolsByBkg = {};
+  if (sheetDtlAlat) {
+    sheetDtlAlat.getDataRange().getValues().slice(1).forEach(function(r) {
+      var bId = String(r[1]);
+      if (!toolsByBkg[bId]) toolsByBkg[bId] = [];
+      toolsByBkg[bId].push({ id: String(r[2]), nama: toolNameMap[String(r[2])] || String(r[2]), qty: Number(r[3]) || 0 });
+    });
+  }
+
+  var reagentsByBkg = {};
+  if (sheetDtlBahan) {
+    sheetDtlBahan.getDataRange().getValues().slice(1).forEach(function(r) {
+      var bId = String(r[1]);
+      var info = reagentMap[String(r[2])] || { nama: String(r[2]), satuan: '' };
+      if (!reagentsByBkg[bId]) reagentsByBkg[bId] = [];
+      reagentsByBkg[bId].push({ id: String(r[2]), nama: info.nama, satuan: info.satuan, qty: Number(r[3]) || 0 });
+    });
+  }
+
+  var users = sheetUsers ? sheetUsers.getDataRange().getValues().slice(1).filter(function(r) { return r[1]; }).map(function(r) {
+    return { id: String(r[0]), username: String(r[1]), password: String(r[2]), fullName: String(r[3]), role: String(r[4]), email: String(r[5]), createdAt: formatCellDate(r[6]), status: String(r[7] || 'Aktif') };
   }) : [];
 
-  var bookings = sheetBkg ? sheetBkg.getDataRange().getValues().slice(1).map(function(r) {
+  var bookings = sheetBkg ? sheetBkg.getDataRange().getValues().slice(1).filter(function(r) { return r[0]; }).map(function(r) {
+    var bId = String(r[0]);
     return {
-      id: r[0], timestamp: r[1], date: String(r[2]), jp: r[3], teacher: r[4],
-      className: r[5], topic: r[6], status: r[7], notes: r[8],
-      room: r[9] || 'Lab IPA', borrowerRole: r[10] || 'Guru', tools: [], reagents: []
+      id: bId, timestamp: String(r[1]), date: formatCellDate(r[2]), jp: String(r[3]), teacher: String(r[4]),
+      className: String(r[5]), topic: String(r[6]), status: String(r[7] || 'Menunggu Verifikasi'), notes: String(r[8] || ''),
+      room: String(r[9] || 'Lab IPA'), borrowerRole: String(r[10] || 'Guru'),
+      tools: toolsByBkg[bId] || [], reagents: reagentsByBkg[bId] || []
+    };
+  }) : [];
+
+  var journals = sheetJrn ? sheetJrn.getDataRange().getValues().slice(1).filter(function(r) { return r[0]; }).map(function(r) {
+    return {
+      id: String(r[0]), timestamp: String(r[1]), bookingId: String(r[2] || '-'), room: String(r[3] || 'Lab IPA'),
+      date: formatCellDate(r[4]), jp: String(r[5]), className: String(r[6]), teacher: String(r[7]),
+      studentsCount: Number(r[8]) || 0, topic: String(r[9]), resources: String(r[10]),
+      condition: String(r[11]), notes: String(r[12] || '-')
+    };
+  }) : [];
+
+  var sheetRkam = ss.getSheetByName('RKAM_Lab_IPA');
+  var rkamItems = sheetRkam ? sheetRkam.getDataRange().getValues().slice(1).filter(function(r) { return r[0]; }).map(function(r) {
+    return {
+      id: String(r[0]), cat: String(r[1]), no: String(r[2]), name: String(r[3]),
+      planVol: Number(r[4]) || 0, unit: String(r[5]), planPrice: Number(r[6]) || 0,
+      done: String(r[8]) === 'Sudah Terlaksana', actualVol: Number(r[9]) || 0,
+      actualPrice: Number(r[10]) || 0, realizedDate: formatCellDate(r[12]), notes: String(r[13] || '')
     };
   }) : [];
 
   return ContentService.createTextOutput(JSON.stringify({
-    status: 'success', users: users, bookings: bookings
+    status: 'success', users: users, bookings: bookings, journals: journals, rkamItems: rkamItems
   })).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -1347,23 +1565,41 @@ function doPost(e) {
       sheetUsers.appendRow(['ID_User','Username','Password','Nama_Lengkap_Gelar','Jenis_Akun','Email_Aktif','Tanggal_Daftar','Status']);
     }
     var u = payload.user;
-    sheetUsers.appendRow([u.id, u.username, u.password, u.fullName, u.role, u.email, u.createdAt, 'Aktif']);
+    sheetUsers.appendRow([u.id, u.username, u.password, u.fullName, u.role, u.email, "'" + u.createdAt, 'Aktif']);
   }
 
   if (payload.action === 'ADD_BOOKING') {
     var sheetBkg = ss.getSheetByName('Jadwal_Peminjaman_Ruang');
     var b = payload.booking;
     sheetBkg.appendRow([
-      b.id, b.timestamp, b.date, b.jp, b.teacher,
+      b.id, b.timestamp, "'" + b.date, "'" + b.jp, b.teacher,
       b.className, b.topic, b.status, b.notes, b.room || 'Lab IPA', b.borrowerRole || 'Guru'
     ]);
+    if (b.tools && b.tools.length > 0) {
+      var sheetDtlAlat = ss.getSheetByName('Detail_Alat_Dipinjam');
+      if (sheetDtlAlat) {
+        var nextA = sheetDtlAlat.getLastRow();
+        b.tools.forEach(function(t, idx) {
+          sheetDtlAlat.appendRow(['DTL-A' + String(nextA + idx).padStart(3, '0'), b.id, t.id, t.qty, 0, 'Dipesan']);
+        });
+      }
+    }
+    if (b.reagents && b.reagents.length > 0) {
+      var sheetDtlBahan = ss.getSheetByName('Detail_Bahan_Dipakai');
+      if (sheetDtlBahan) {
+        var nextB = sheetDtlBahan.getLastRow();
+        b.reagents.forEach(function(r, idx) {
+          sheetDtlBahan.appendRow(['DTL-B' + String(nextB + idx).padStart(3, '0'), b.id, r.id, r.qty, 0, 'Disiapkan']);
+        });
+      }
+    }
   }
 
   if (payload.action === 'UPDATE_BOOKING_STATUS') {
     var sheetBkg = ss.getSheetByName('Jadwal_Peminjaman_Ruang');
     var data = sheetBkg.getDataRange().getValues();
     for (var i = 1; i < data.length; i++) {
-      if (data[i][0] === payload.bookingId) {
+      if (String(data[i][0]) === String(payload.bookingId)) {
         sheetBkg.getRange(i + 1, 8).setValue(payload.status);
         break;
       }
@@ -1380,10 +1616,32 @@ function doPost(e) {
     sheetJrn.appendRow([j.id, j.timestamp, j.bookingId, j.room, "'" + j.date, "'" + j.jp, j.className, j.teacher, j.studentsCount, j.topic, j.resources, j.condition, j.notes]);
   }
 
+  if (payload.action === 'UPSERT_RKAM') {
+    var sheetRkam = ss.getSheetByName('RKAM_Lab_IPA');
+    if (!sheetRkam) {
+      sheetRkam = ss.insertSheet('RKAM_Lab_IPA');
+      sheetRkam.appendRow(['ID_RKAM','Kategori','No','Uraian_Kegiatan','Vol_Rencana','Satuan','Harga_Pagu','Jumlah_Pagu','Status_Terlaksana','Vol_Realisasi','Harga_Realisasi','Jumlah_Realisasi','Tanggal_Realisasi','Catatan']);
+    }
+    var r = payload.item;
+    var pTot = (Number(r.planVol) || 0) * (Number(r.planPrice) || 0);
+    var aTot = r.done ? ((Number(r.actualVol) || 0) * (Number(r.actualPrice) || 0)) : 0;
+    var rowVals = [r.id, r.cat, r.no, r.name, r.planVol, r.unit, r.planPrice, pTot, r.done ? 'Sudah Terlaksana' : 'Belum Terlaksana', r.actualVol, r.actualPrice, aTot, "'" + (r.realizedDate || ''), r.notes || ''];
+    var rData = sheetRkam.getDataRange().getValues();
+    var updated = false;
+    for (var ri = 1; ri < rData.length; ri++) {
+      if (String(rData[ri][0]) === String(r.id)) {
+        sheetRkam.getRange(ri + 1, 1, 1, rowVals.length).setValues([rowVals]);
+        updated = true;
+        break;
+      }
+    }
+    if (!updated) sheetRkam.appendRow(rowVals);
+  }
+
   if (payload.action === 'ADD_K3') {
     var sheetK3 = ss.getSheetByName('Log_Kerusakan_K3');
     var k = payload.incident;
-    sheetK3.appendRow([k.id, k.date, k.bookingId, k.toolId, k.qty, k.severity, k.chronology, k.status]);
+    sheetK3.appendRow([k.id, "'" + k.date, k.bookingId, k.toolId, k.qty, k.severity, k.chronology, k.status]);
   }
 
   return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
@@ -1490,11 +1748,110 @@ function doPost(e) {
     </div>
   </div>
 
+  <!-- Modal Edit Realisasi / Tambah Pos RKAM -->
+  <div id="rkam-edit-modal" class="hidden fixed inset-0 z-50 bg-army-900/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-army-200">
+      <div class="flex items-center justify-between border-b border-army-100 pb-3">
+        <div>
+          <span id="rkam-modal-badge" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-army-100 text-army-800">Edit Realisasi RKAM</span>
+          <h3 id="rkam-modal-title" class="text-base font-extrabold text-army-900 mt-1">Sesuaikan Nominal Realisasi</h3>
+        </div>
+        <button onclick="closeRkamModal()" class="p-1.5 rounded-lg text-army-500 hover:bg-army-50">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleRkamFormSubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="rkam-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-army-800 mb-1">Kategori Kegiatan RKAM *</label>
+            <select id="rkam-edit-cat" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs outline-none focus:border-army-700">
+              <option value="A">A. Pengadaan Media, Alat &amp; Bahan Praktikum IPA</option>
+              <option value="B">B. Pengadaan Alat, Bahan Perawatan Tanaman Greenhouse</option>
+              <option value="C">C. Perawatan dan Inventaris</option>
+              <option value="D">D. Pembelajaran Luar Kelas (PLK)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-army-800 mb-1">Waktu Pelaksanaan</label>
+            <input type="text" id="rkam-edit-schedule" placeholder="Juli - Nov" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs outline-none focus:border-army-700" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-army-800 mb-1">Uraian Jenis Barang / Kegiatan *</label>
+          <input type="text" id="rkam-edit-name" required placeholder="Nama barang atau komponen kegiatan" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-army-900 outline-none focus:border-army-700" />
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-army-50 border border-army-200 space-y-2.5">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-army-800">Perbandingan Rencana Pagu vs Realisasi Aktual</p>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-army-700 mb-1">Vol. Rencana</label>
+              <input type="number" id="rkam-edit-plan-vol" min="1" required oninput="recalcRkamModalPreview()" class="w-full rounded-lg border border-army-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-army-700 mb-1">Satuan</label>
+              <input type="text" id="rkam-edit-unit" required placeholder="pcs/OK" class="w-full rounded-lg border border-army-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-army-700 mb-1">Harga Pagu (Rp)</label>
+              <input type="number" id="rkam-edit-plan-price" min="0" required oninput="recalcRkamModalPreview()" class="w-full rounded-lg border border-army-300 bg-white px-2.5 py-1.5 text-xs outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-army-200">
+            <div>
+              <label class="block text-[11px] font-bold text-emerald-800 mb-1">Vol. Realisasi Aktual *</label>
+              <input type="number" id="rkam-edit-actual-vol" min="0" required oninput="recalcRkamModalPreview()" class="w-full rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-army-900 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-emerald-800 mb-1">Harga Satuan Aktual (Rp) *</label>
+              <input type="number" id="rkam-edit-actual-price" min="0" required oninput="recalcRkamModalPreview()" class="w-full rounded-lg border border-emerald-400 bg-white px-2.5 py-1.5 text-xs font-bold text-army-900 outline-none" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span>Pagu: <strong id="rkam-modal-plan-total">Rp 0</strong></span>
+            <span>Realisasi: <strong id="rkam-modal-actual-total" class="text-emerald-800">Rp 0</strong></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-army-800 mb-1">Status Pelaksanaan</label>
+            <select id="rkam-edit-done" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs font-bold text-army-900 outline-none">
+              <option value="true">Sudah Terlaksana (Potong Saldo)</option>
+              <option value="false">Belum Terlaksana (Masih Pagu)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-army-800 mb-1">Tanggal Realisasi / Belanja</label>
+            <input type="date" id="rkam-edit-date" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-army-800 mb-1">Catatan / Keterangan Toko / No. Nota (Opsional)</label>
+          <input type="text" id="rkam-edit-notes" placeholder="Contoh: Nota Toko Pertanian Singosari / Sudah lunas" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs outline-none" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeRkamModal()" class="px-4 py-2 rounded-xl border border-army-300 text-army-800 font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-army-800 text-white font-extrabold hover:bg-army-700">Simpan Realisasi RKAM</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
   <!-- ========================================================= -->
   <!-- JAVASCRIPT DATA, AUTENTIKASI & SINKRONISASI CLOUD         -->
   <!-- ========================================================= -->
   <script>
-    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbySsafawPPDCiYYKsY_iJdm0v_k95BxhPXz0_mWal2KM79c126ZCcxC5iMqZxqfOJCzOA/exec";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwtKCK2G63MxJJennUjY_8WcxsazRAOl2RLjvDbmxMyvqSSNZ1YNHau8aBXw42SbsR6/exec";
     const GALLERY_FOLDER_ID = "1zK_zGFN_JdlREgJUQpKwbGrvxRty5IiI";
 
     // Foto-foto terverifikasi dari Folder Google Drive Galeri Lab IPA & Greenhouse
@@ -1710,7 +2067,64 @@ function doPost(e) {
       }
     };
 
-    const STORAGE_KEY = "lab_ipa_greenhouse_almaarif_2026_v3";
+
+    // 4. DATA RKAM LAB IPA & GREENHOUSE TP 2026 - 2027 (SESUAI FILE EXCEL AJUAN FIX 2026 - 2027)
+    const RKAM_CATEGORIES = {
+      A: { code: "A", title: "Pengadaan Media, Alat dan Bahan Praktikum IPA", schedule: "Juli - November", target: "Siswa" },
+      B: { code: "B", title: "Pengadaan Alat, Bahan Perawatan Tanaman di Greenhouse", schedule: "Juli - Juni", target: "Siswa dan Kader Adiwiyata" },
+      C: { code: "C", title: "Perawatan dan Inventaris", schedule: "Juli - Juni", target: "Administrasi & Ruang Lab IPA" },
+      D: { code: "D", title: "Pembelajaran Luar Kelas (PLK)", schedule: "Desember", target: "Siswa Kelas 7 & 8" }
+    };
+
+    const INITIAL_RKAM_ITEMS = [
+      // Kategori A (Total = 2.085.000)
+      { id: "RKAM-A01", cat: "A", no: "1", name: "Toples Plastik Penyimpanan Awetan Basah", planVol: 25, unit: "pcs", planPrice: 17000, actualVol: 25, actualPrice: 17000, schedule: "Juli-November", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-A02", cat: "A", no: "2", name: "Magnet Batang dan Magnet U", planVol: 16, unit: "pcs", planPrice: 20000, actualVol: 16, actualPrice: 20000, schedule: "Juli-November", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-A03", cat: "A", no: "3", name: "Bandul Getaran dan Gelombang", planVol: 10, unit: "pcs", planPrice: 30000, actualVol: 10, actualPrice: 30000, schedule: "Juli-November", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-A04", cat: "A", no: "4", name: "Kaca Arloji", planVol: 4, unit: "pcs", planPrice: 35000, actualVol: 4, actualPrice: 35000, schedule: "Juli-November", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-A05", cat: "A", no: "5", name: "Timbangan Geser Manual Ukuran Mini", planVol: 5, unit: "pcs", planPrice: 180000, actualVol: 5, actualPrice: 180000, schedule: "Juli-November", done: false, realizedDate: "", notes: "" },
+
+      // Kategori B (Total = 3.035.000; A + B = 5.120.000 sesuai baris Jumlah sheet Excel)
+      { id: "RKAM-B01", cat: "B", no: "1", name: "Pot plastik", planVol: 25, unit: "pcs", planPrice: 18000, actualVol: 25, actualPrice: 18000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B02", cat: "B", no: "2", name: "Pupuk kompos", planVol: 20, unit: "pcs", planPrice: 18000, actualVol: 20, actualPrice: 18000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B03", cat: "B", no: "3", name: "Bibit Tanaman", planVol: 100, unit: "bibit", planPrice: 4000, actualVol: 100, actualPrice: 4000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B04", cat: "B", no: "4", name: "Sekop", planVol: 10, unit: "pcs", planPrice: 25000, actualVol: 10, actualPrice: 25000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B05", cat: "B", no: "5", name: "Gunting Dahan", planVol: 1, unit: "pcs", planPrice: 60000, actualVol: 1, actualPrice: 60000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B06", cat: "B", no: "6", name: "Pakan Ikan", planVol: 36, unit: "pcs", planPrice: 15000, actualVol: 36, actualPrice: 15000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B07", cat: "B", no: "7", name: "Bibit Ikan", planVol: 55, unit: "ekor", planPrice: 5000, actualVol: 55, actualPrice: 5000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B08", cat: "B", no: "8", name: "Tanah Media Tanam", planVol: 20, unit: "pcs", planPrice: 15000, actualVol: 20, actualPrice: 15000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B09", cat: "B", no: "9", name: "Seld Persemaian Plastik", planVol: 2, unit: "pcs", planPrice: 20000, actualVol: 2, actualPrice: 20000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B10", cat: "B", no: "10", name: "Semprotan Pupuk", planVol: 1, unit: "pcs", planPrice: 35000, actualVol: 1, actualPrice: 35000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B11", cat: "B", no: "11", name: "Pupuk Cair", planVol: 2, unit: "pcs", planPrice: 75000, actualVol: 2, actualPrice: 75000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-B12", cat: "B", no: "12", name: "Pupuk NPK", planVol: 5, unit: "pcs", planPrice: 35000, actualVol: 5, actualPrice: 35000, schedule: "Juli-Juni", done: false, realizedDate: "", notes: "" },
+
+      // Kategori C (Total = 1.800.000)
+      { id: "RKAM-C01", cat: "C", no: "1", name: "ATK Administrasi Lab IPA", planVol: 2, unit: "paket", planPrice: 600000, actualVol: 2, actualPrice: 600000, schedule: "Juli, Januari", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-C02", cat: "C", no: "2", name: "Perawatan dan kebersihan", planVol: 12, unit: "bln", planPrice: 50000, actualVol: 12, actualPrice: 50000, schedule: "Juli - Juni", done: false, realizedDate: "", notes: "" },
+
+      // Kategori D (Total = 62.840.000)
+      { id: "RKAM-D01", cat: "D", no: "1", name: "Penanggung Jawab 1", planVol: 1, unit: "OK", planPrice: 450000, actualVol: 1, actualPrice: 450000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D02", cat: "D", no: "2", name: "Penanggung Jawab 2 (Kurikulum, kesiswaan, Humas, Sarpras, Ka TU, Ka Lab IPA)", planVol: 6, unit: "OK", planPrice: 200000, actualVol: 6, actualPrice: 200000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D03", cat: "D", no: "3", name: "Ketua", planVol: 1, unit: "OK", planPrice: 450000, actualVol: 1, actualPrice: 450000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D04", cat: "D", no: "4", name: "Bendahara", planVol: 1, unit: "OK", planPrice: 350000, actualVol: 1, actualPrice: 350000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D05", cat: "D", no: "5", name: "Sekretaris", planVol: 1, unit: "OK", planPrice: 400000, actualVol: 1, actualPrice: 400000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D06", cat: "D", no: "6", name: "Anggota (Koord. kelas - 2 org; konsumsi - 2 org; dokumentasi - 2 org; Akomodasi & perlengkapan - 2 org)", planVol: 8, unit: "OK", planPrice: 250000, actualVol: 8, actualPrice: 250000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D07", cat: "D", no: "7", name: "Sie Kesehatan", planVol: 1, unit: "OK", planPrice: 100000, actualVol: 1, actualPrice: 100000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D08", cat: "D", no: "8", name: "Pembimbing PLK Kelas 7", planVol: 24, unit: "OK", planPrice: 60000, actualVol: 24, actualPrice: 60000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D09", cat: "D", no: "9", name: "Pendamping PLK Kelas 8", planVol: 24, unit: "OK", planPrice: 50000, actualVol: 24, actualPrice: 50000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D10", cat: "D", no: "10", name: "Tiket masuk Kebun Raya Purwodadi", planVol: 290, unit: "siswa", planPrice: 27000, actualVol: 290, actualPrice: 27000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D11", cat: "D", no: "11", name: "Tiket Ecogreen Park", planVol: 290, unit: "siswa", planPrice: 75000, actualVol: 290, actualPrice: 75000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D12", cat: "D", no: "12", name: "Transport ke Kebun Raya Purwodadi", planVol: 24, unit: "mobil", planPrice: 200000, actualVol: 24, actualPrice: 200000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D13", cat: "D", no: "13", name: "Transport ke Ecogreen Park", planVol: 24, unit: "mobil", planPrice: 265000, actualVol: 24, actualPrice: 265000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D14", cat: "D", no: "14", name: "Konsumsi Siswa", planVol: 580, unit: "siswa", planPrice: 17000, actualVol: 580, actualPrice: 17000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D15", cat: "D", no: "15", name: "Konsumsi Pembimbing & Pendamping", planVol: 120, unit: "OK", planPrice: 25000, actualVol: 120, actualPrice: 25000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D16", cat: "D", no: "16", name: "Kesekretariatan", planVol: 1, unit: "Paket", planPrice: 700000, actualVol: 1, actualPrice: 700000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D17", cat: "D", no: "17", name: "Survey Lokasi PLK", planVol: 6, unit: "OK", planPrice: 50000, actualVol: 6, actualPrice: 50000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D18", cat: "D", no: "18", name: "Transportasi Survey", planVol: 1, unit: "mobil", planPrice: 200000, actualVol: 1, actualPrice: 200000, schedule: "Desember", done: false, realizedDate: "", notes: "" },
+      { id: "RKAM-D19", cat: "D", no: "19", name: "Hadiah Bagi Kelompok Terbaik", planVol: 6, unit: "Paket", planPrice: 75000, actualVol: 6, actualPrice: 75000, schedule: "Desember", done: false, realizedDate: "", notes: "" }
+    ];
+
+    const STORAGE_KEY = "lab_ipa_greenhouse_almaarif_2026_v4";
     const SESSION_KEY = "lab_ipa_active_session_v3";
     const HEAD_LAB_NAME = "ENDIK IRNIAWAN, S.Pd.";
 
@@ -1720,6 +2134,7 @@ function doPost(e) {
       bookings: [],
       journals: [],
       k3Logs: [],
+      rkamItems: JSON.parse(JSON.stringify(INITIAL_RKAM_ITEMS)),
       users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
       galleryPhotos: JSON.parse(JSON.stringify(INITIAL_GALLERY_PHOTOS)),
       gasUrl: DEFAULT_GAS_URL
@@ -1727,6 +2142,7 @@ function doPost(e) {
 
     let currentUser = null;
     let currentWeek = 1;
+    let currentRkamCat = "ALL";
     let latestBooking = null;
 
     // FORMAT NAMA LENGKAP CAPS LOCK KECUALI GELAR AKADEMIK/KEAGAMAAN
@@ -1853,6 +2269,7 @@ function doPost(e) {
           if (parsed.bookings) appState.bookings = parsed.bookings;
           if (parsed.journals) appState.journals = parsed.journals;
           if (parsed.k3Logs) appState.k3Logs = parsed.k3Logs;
+          if (parsed.rkamItems && parsed.rkamItems.length > 0) appState.rkamItems = parsed.rkamItems;
           if (parsed.users && parsed.users.length > 0) {
             // Pastikan akun Kepala Lab selalu tersedia
             const hasHead = parsed.users.some(u => u.username.toLowerCase() === "kepala lab");
@@ -1861,7 +2278,7 @@ function doPost(e) {
           if (parsed.galleryPhotos && parsed.galleryPhotos.length > 0) {
             appState.galleryPhotos = parsed.galleryPhotos;
           }
-          appState.gasUrl = (!parsed.gasUrl || (parsed.gasUrl === "https://script.google.com/macros/s/AKfycby0R22l7TWjMk3xt4mDiAnzBRC-AKbXWqLqkeahUi22pv2W38zs9KSU1Lr_cL9tMckFQg/exec" || parsed.gasUrl === "https://script.google.com/macros/s/AKfycbwtKCK2G63MxJJennUjY_8WcxsazRAOl2RLjvDbmxMyvqSSNZ1YNHau8aBXw42SbsR6/exec")) ? DEFAULT_GAS_URL : parsed.gasUrl;
+          appState.gasUrl = (!parsed.gasUrl || parsed.gasUrl === "https://script.google.com/macros/s/AKfycby0R22l7TWjMk3xt4mDiAnzBRC-AKbXWqLqkeahUi22pv2W38zs9KSU1Lr_cL9tMckFQg/exec") ? DEFAULT_GAS_URL : parsed.gasUrl;
         }
       } catch (e) {
         console.error("Gagal memuat state:", e);
@@ -1909,8 +2326,11 @@ function doPost(e) {
             const localMap = new Map(appState.bookings.map(b => [b.id, b]));
             data.bookings.forEach(cb => {
               if (!cb.id) return;
+              if (cb.date && String(cb.date).includes("T")) {
+                cb.date = String(cb.date).split("T")[0];
+              }
               const existing = localMap.get(cb.id);
-              localMap.set(cb.id, existing ? { ...existing, ...cb, tools: existing.tools || cb.tools || [], reagents: existing.reagents || cb.reagents || [] } : cb);
+              localMap.set(cb.id, existing ? { ...existing, ...cb, tools: (existing.tools && existing.tools.length) ? existing.tools : (cb.tools || []), reagents: (existing.reagents && existing.reagents.length) ? existing.reagents : (cb.reagents || []) } : cb);
             });
             appState.bookings = Array.from(localMap.values());
           }
@@ -1918,9 +2338,20 @@ function doPost(e) {
             const jMap = new Map(appState.journals.map(j => [j.id, j]));
             data.journals.forEach(cj => {
               if (!cj.id) return;
+              if (cj.date && String(cj.date).includes("T")) {
+                cj.date = String(cj.date).split("T")[0];
+              }
               jMap.set(cj.id, { ...(jMap.get(cj.id) || {}), ...cj });
             });
             appState.journals = Array.from(jMap.values());
+          }
+          if (data && Array.isArray(data.rkamItems) && data.rkamItems.length > 0) {
+            const rMap = new Map(appState.rkamItems.map(item => [item.id, item]));
+            data.rkamItems.forEach(ci => {
+              if (!ci.id) return;
+              rMap.set(ci.id, { ...(rMap.get(ci.id) || {}), ...ci });
+            });
+            appState.rkamItems = Array.from(rMap.values());
           }
           if (data && Array.isArray(data.galleryPhotos) && data.galleryPhotos.length > 0) {
             appState.galleryPhotos = data.galleryPhotos;
@@ -2068,11 +2499,19 @@ function doPost(e) {
       return currentUser.role === "Kepala Lab" || String(currentUser.username).toLowerCase() === "kepala lab";
     }
 
+    function canManageRkam() {
+      if (!currentUser) return false;
+      const roleLower = String(currentUser.role || "").toLowerCase();
+      const userLower = String(currentUser.username || "").toLowerCase();
+      return roleLower === "kepala lab" || roleLower === "laboran" || userLower === "kepala lab" || userLower === "laboran";
+    }
+
     function enterPortal() {
       document.getElementById("auth-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
 
       const isHead = isHeadLabUser();
+      const hasRkamAccess = canManageRkam();
       const initials = currentUser.fullName
         .split(" ")
         .filter(Boolean)
@@ -2104,6 +2543,19 @@ function doPost(e) {
       const headUsersBox = document.getElementById("head-lab-users-box");
       const navK3 = document.getElementById("nav-tab-k3");
       const mobileK3 = document.getElementById("mobile-tab-k3");
+      const navRkam = document.getElementById("nav-tab-rkam");
+      const mobileRkam = document.getElementById("mobile-tab-rkam");
+      const dashRkamWidget = document.getElementById("dashboard-rkam-widget");
+
+      if (hasRkamAccess) {
+        if (navRkam) navRkam.classList.remove("hidden");
+        if (mobileRkam) mobileRkam.classList.remove("hidden");
+        if (dashRkamWidget) dashRkamWidget.classList.remove("hidden");
+      } else {
+        if (navRkam) navRkam.classList.add("hidden");
+        if (mobileRkam) mobileRkam.classList.add("hidden");
+        if (dashRkamWidget) dashRkamWidget.classList.add("hidden");
+      }
       const btnRestock = document.getElementById("btn-open-restock");
 
       if (isHead) {
@@ -2170,6 +2622,10 @@ function doPost(e) {
 
     // NAVIGASI TAB
     function switchTab(tabId) {
+      if (tabId === "rkam" && !canManageRkam()) {
+        showToast("Akses Dibatasi", "Menu RKAM hanya dapat diakses oleh Kepala Lab dan Laboran.", "error");
+        return;
+      }
       document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
       const target = document.getElementById(`tab-${tabId}`);
       if (target) target.classList.remove("hidden");
@@ -3003,7 +3459,8 @@ function doPost(e) {
               <p class="sign-name">${borrowerClean}</p>
             </div>
           </div>
-        </body>
+        
+</body>
         </html>
       `);
       printWin.document.close();
@@ -3436,8 +3893,7 @@ function doPost(e) {
         j.id, j.date, `"${j.room}"`, `"${j.jp}"`, `"${j.className}"`, `"${j.teacher}"`,
         j.studentsCount, `"${j.topic}"`, `"${j.resources}"`, `"${j.condition}"`, `"${j.notes || "-"}"`
       ].join(","));
-      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("
-");
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
       const link = document.createElement("a");
       link.setAttribute("href", encodeURI(csvContent));
       link.setAttribute("download", "Jurnal_Pemakaian_Lab_IPA_Greenhouse_MTs_Almaarif_01.csv");
@@ -3522,6 +3978,420 @@ function doPost(e) {
       setTimeout(() => { printWin.focus(); printWin.print(); }, 450);
     }
 
+
+    // =========================================================
+    // MODUL INTERAKTIF RKAM (KEPALA LAB & LABORAN)
+    // =========================================================
+    function formatRupiah(num) {
+      const val = Math.round(Number(num) || 0);
+      return "Rp " + val.toLocaleString("id-ID");
+    }
+
+    function getRkamSummary() {
+      let totalPagu = 0;
+      let totalSpent = 0;
+      let doneCount = 0;
+
+      appState.rkamItems.forEach(item => {
+        const planTotal = (Number(item.planVol) || 0) * (Number(item.planPrice) || 0);
+        const actualTotal = (Number(item.actualVol) || 0) * (Number(item.actualPrice) || 0);
+        totalPagu += planTotal;
+        if (item.done) {
+          totalSpent += actualTotal;
+          doneCount++;
+        }
+      });
+
+      const remaining = totalPagu - totalSpent;
+      const pct = totalPagu > 0 ? Math.min(100, Math.round((totalSpent / totalPagu) * 100)) : 0;
+      return { totalPagu, totalSpent, remaining, doneCount, totalCount: appState.rkamItems.length, pct };
+    }
+
+    function setRkamCategory(catCode) {
+      currentRkamCat = catCode;
+      document.querySelectorAll(".rkam-cat-btn").forEach(btn => {
+        if (btn.dataset.rkamCat === catCode) {
+          btn.className = "rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-army-800 text-white shadow-sm transition";
+        } else {
+          btn.className = "rkam-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-army-800 border border-army-200 hover:bg-army-50 transition";
+        }
+      });
+      renderRkamBoard();
+    }
+
+    async function toggleRkamItemDone(itemId) {
+      if (!canManageRkam()) return;
+      const idx = appState.rkamItems.findIndex(i => i.id === itemId);
+      if (idx === -1) return;
+
+      const item = appState.rkamItems[idx];
+      item.done = !item.done;
+      if (item.done && !item.realizedDate) {
+        item.realizedDate = new Date().toISOString().split("T")[0];
+      }
+
+      saveState();
+      await syncToGoogleSheets({ action: "UPSERT_RKAM", item });
+
+      const sum = getRkamSummary();
+      showToast(
+        item.done ? "Anggaran Direalisasikan" : "Status Dibatalkan",
+        `${item.name} (${formatRupiah((item.actualVol || 0) * (item.actualPrice || 0))}) • Sisa Anggaran: ${formatRupiah(sum.remaining)}`,
+        item.done ? "success" : "info"
+      );
+    }
+
+    function openRkamEditModal(itemId) {
+      if (!canManageRkam()) return;
+      const item = appState.rkamItems.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById("rkam-modal-badge").textContent = `Edit Pos ${item.id}`;
+      document.getElementById("rkam-modal-title").textContent = "Edit Realisasi Anggaran Kegiatan";
+      document.getElementById("rkam-edit-id").value = item.id;
+      document.getElementById("rkam-edit-cat").value = item.cat;
+      document.getElementById("rkam-edit-schedule").value = item.schedule || "";
+      document.getElementById("rkam-edit-name").value = item.name;
+      document.getElementById("rkam-edit-plan-vol").value = item.planVol;
+      document.getElementById("rkam-edit-unit").value = item.unit;
+      document.getElementById("rkam-edit-plan-price").value = item.planPrice;
+      document.getElementById("rkam-edit-actual-vol").value = item.actualVol;
+      document.getElementById("rkam-edit-actual-price").value = item.actualPrice;
+      document.getElementById("rkam-edit-done").value = item.done ? "true" : "false";
+      document.getElementById("rkam-edit-date").value = item.realizedDate || new Date().toISOString().split("T")[0];
+      document.getElementById("rkam-edit-notes").value = item.notes || "";
+
+      recalcRkamModalPreview();
+      document.getElementById("rkam-edit-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function openRkamAddModal() {
+      if (!canManageRkam()) return;
+      document.getElementById("rkam-modal-badge").textContent = "Pos Anggaran Baru";
+      document.getElementById("rkam-modal-title").textContent = "Tambah Item Anggaran RKAM";
+      document.getElementById("rkam-edit-id").value = "";
+      document.getElementById("rkam-edit-cat").value = currentRkamCat !== "ALL" ? currentRkamCat : "A";
+      document.getElementById("rkam-edit-schedule").value = "Juli - Juni";
+      document.getElementById("rkam-edit-name").value = "";
+      document.getElementById("rkam-edit-plan-vol").value = 1;
+      document.getElementById("rkam-edit-unit").value = "pcs";
+      document.getElementById("rkam-edit-plan-price").value = 50000;
+      document.getElementById("rkam-edit-actual-vol").value = 1;
+      document.getElementById("rkam-edit-actual-price").value = 50000;
+      document.getElementById("rkam-edit-done").value = "false";
+      document.getElementById("rkam-edit-date").value = new Date().toISOString().split("T")[0];
+      document.getElementById("rkam-edit-notes").value = "";
+
+      recalcRkamModalPreview();
+      document.getElementById("rkam-edit-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeRkamModal() {
+      document.getElementById("rkam-edit-modal").classList.add("hidden");
+    }
+
+    function recalcRkamModalPreview() {
+      const pVol = Number(document.getElementById("rkam-edit-plan-vol").value) || 0;
+      const pPrice = Number(document.getElementById("rkam-edit-plan-price").value) || 0;
+      const aVol = Number(document.getElementById("rkam-edit-actual-vol").value) || 0;
+      const aPrice = Number(document.getElementById("rkam-edit-actual-price").value) || 0;
+
+      document.getElementById("rkam-modal-plan-total").textContent = formatRupiah(pVol * pPrice);
+      document.getElementById("rkam-modal-actual-total").textContent = formatRupiah(aVol * aPrice);
+    }
+
+    async function handleRkamFormSubmit(e) {
+      e.preventDefault();
+      if (!canManageRkam()) return;
+
+      const editId = document.getElementById("rkam-edit-id").value;
+      const cat = document.getElementById("rkam-edit-cat").value;
+      const schedule = document.getElementById("rkam-edit-schedule").value.trim();
+      const name = document.getElementById("rkam-edit-name").value.trim();
+      const planVol = Number(document.getElementById("rkam-edit-plan-vol").value) || 0;
+      const unit = document.getElementById("rkam-edit-unit").value.trim();
+      const planPrice = Number(document.getElementById("rkam-edit-plan-price").value) || 0;
+      const actualVol = Number(document.getElementById("rkam-edit-actual-vol").value) || 0;
+      const actualPrice = Number(document.getElementById("rkam-edit-actual-price").value) || 0;
+      const done = document.getElementById("rkam-edit-done").value === "true";
+      const realizedDate = document.getElementById("rkam-edit-date").value;
+      const notes = document.getElementById("rkam-edit-notes").value.trim();
+
+      let savedItem = null;
+      if (editId) {
+        const idx = appState.rkamItems.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          appState.rkamItems[idx] = {
+            ...appState.rkamItems[idx],
+            cat, schedule, name, planVol, unit, planPrice, actualVol, actualPrice, done, realizedDate, notes
+          };
+          savedItem = appState.rkamItems[idx];
+        }
+      } else {
+        const countInCat = appState.rkamItems.filter(i => i.cat === cat).length + 1;
+        savedItem = {
+          id: `RKAM-${cat}${String(countInCat).padStart(2, "0")}-${Date.now().toString().slice(-3)}`,
+          cat,
+          no: String(countInCat),
+          name,
+          planVol,
+          unit,
+          planPrice,
+          actualVol,
+          actualPrice,
+          schedule,
+          done,
+          realizedDate,
+          notes
+        };
+        appState.rkamItems.push(savedItem);
+      }
+
+      saveState();
+      closeRkamModal();
+      if (savedItem) {
+        await syncToGoogleSheets({ action: "UPSERT_RKAM", item: savedItem });
+      }
+      showToast("RKAM Diperbarui", `Data "${name}" berhasil disimpan & saldo anggaran diperbarui.`, "success");
+    }
+
+    function renderRkamBoard() {
+      const sum = getRkamSummary();
+
+      // Update Dashboard RKAM Widget
+      const dashTotal = document.getElementById("dash-rkam-total");
+      if (dashTotal) {
+        dashTotal.textContent = formatRupiah(sum.totalPagu);
+        document.getElementById("dash-rkam-spent").textContent = formatRupiah(sum.totalSpent);
+        document.getElementById("dash-rkam-remaining").textContent = formatRupiah(sum.remaining);
+        document.getElementById("dash-rkam-progress-badge").textContent = `${sum.pct}% Terserap (${sum.doneCount}/${sum.totalCount} Item)`;
+      }
+
+      // Update RKAM Page KPI Cards
+      const kpiPagu = document.getElementById("rkam-kpi-pagu");
+      if (kpiPagu) {
+        kpiPagu.textContent = formatRupiah(sum.totalPagu);
+        document.getElementById("rkam-kpi-spent").textContent = formatRupiah(sum.totalSpent);
+        document.getElementById("rkam-kpi-percent").textContent = `${sum.pct}% dari total pagu`;
+        document.getElementById("rkam-kpi-remaining").textContent = formatRupiah(sum.remaining);
+        document.getElementById("rkam-kpi-items").textContent = `${sum.doneCount} / ${sum.totalCount} Item`;
+        document.getElementById("rkam-progress-bar").style.width = `${sum.pct}%`;
+      }
+
+      const container = document.getElementById("rkam-cards-container");
+      if (!container) return;
+
+      const q = (document.getElementById("search-rkam")?.value || "").toLowerCase().trim();
+      const statusFilter = document.getElementById("filter-rkam-status")?.value || "ALL";
+
+      const catsToShow = currentRkamCat === "ALL" ? ["A", "B", "C", "D"] : [currentRkamCat];
+      let htmlOut = "";
+
+      catsToShow.forEach(catCode => {
+        const meta = RKAM_CATEGORIES[catCode];
+        const allInCat = appState.rkamItems.filter(i => i.cat === catCode);
+        const catPagu = allInCat.reduce((acc, i) => acc + ((i.planVol || 0) * (i.planPrice || 0)), 0);
+        const catSpent = allInCat.reduce((acc, i) => acc + (i.done ? ((i.actualVol || 0) * (i.actualPrice || 0)) : 0), 0);
+        const catRem = catPagu - catSpent;
+
+        const filtered = allInCat.filter(i => {
+          const matchQ = !q || i.name.toLowerCase().includes(q) || (i.notes || "").toLowerCase().includes(q);
+          const matchS = statusFilter === "ALL" || (statusFilter === "DONE" && i.done) || (statusFilter === "PENDING" && !i.done);
+          return matchQ && matchS;
+        });
+
+        if (filtered.length === 0 && (q || statusFilter !== "ALL")) return;
+
+        const itemsHtml = filtered.map(item => {
+          const planTotal = (item.planVol || 0) * (item.planPrice || 0);
+          const actualTotal = (item.actualVol || 0) * (item.actualPrice || 0);
+          const diff = planTotal - actualTotal;
+          const isModified = planTotal !== actualTotal;
+
+          return `
+            <div class="p-4 rounded-2xl border transition flex flex-col md:flex-row md:items-center justify-between gap-3.5 ${item.done ? "bg-emerald-50/75 border-emerald-400/80" : "bg-white border-army-200 hover:border-army-500"}">
+              <div class="flex items-start gap-3.5 flex-1">
+                <label class="relative flex items-center cursor-pointer pt-0.5 shrink-0" title="Centang jika pengeluaran sudah terlaksana">
+                  <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleRkamItemDone('${item.id}')" class="w-5 h-5 rounded-md accent-emerald-700 cursor-pointer" />
+                </label>
+                <div class="space-y-1 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-army-100 text-army-900">${item.cat}.${item.no}</span>
+                    ${item.done
+                      ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-700 text-white">Sudah Terlaksana</span>`
+                      : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Belum Terlaksana</span>`
+                    }
+                    <span class="text-[11px] text-army-600 font-medium">${item.schedule || meta.schedule}</span>
+                    ${item.realizedDate && item.done ? `<span class="text-[11px] text-emerald-800 font-semibold">• Tgl: ${item.realizedDate}</span>` : ""}
+                  </div>
+                  <h4 class="text-sm font-extrabold ${item.done ? "text-emerald-950" : "text-army-900"}">${item.name}</h4>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-army-700">
+                    <span>Rencana Pagu: <strong>${item.planVol} ${item.unit}</strong> × ${formatRupiah(item.planPrice)} = <strong>${formatRupiah(planTotal)}</strong></span>
+                    ${(item.done || isModified) ? `
+                      <span class="text-emerald-800 font-semibold">
+                        Realisasi: <strong>${item.actualVol} ${item.unit}</strong> × ${formatRupiah(item.actualPrice)} = <strong>${formatRupiah(actualTotal)}</strong>
+                        ${diff !== 0 ? `(${diff > 0 ? "Hemat " + formatRupiah(diff) : "Selisih +" + formatRupiah(Math.abs(diff))})` : ""}
+                      </span>
+                    ` : ""}
+                  </div>
+                  ${item.notes ? `<p class="text-[11px] text-army-600 italic">Catatan: ${item.notes}</p>` : ""}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between md:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-army-100 shrink-0">
+                <div class="text-left md:text-right">
+                  <p class="text-[10px] uppercase tracking-wider text-army-500 font-bold">${item.done ? "Biaya Terealisasi" : "Pagu Anggaran"}</p>
+                  <p class="text-sm font-extrabold ${item.done ? "text-emerald-800" : "text-army-900"}">${formatRupiah(item.done ? actualTotal : planTotal)}</p>
+                </div>
+                <button onclick="openRkamEditModal('${item.id}')" class="inline-flex items-center gap-1.5 text-xs font-bold bg-army-100 hover:bg-army-200 text-army-900 border border-army-300 px-3 py-2 rounded-xl transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Realisasi
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        htmlOut += `
+          <div class="rounded-2xl border border-army-200 bg-army-50/70 p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-army-200">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-army-700">Kategori ${meta.code} • Jadwal: ${meta.schedule}</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-army-900">${meta.code}. ${meta.title}</h3>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-army-200 font-bold text-army-800">Pagu: ${formatRupiah(catPagu)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 font-extrabold text-emerald-900">Sisa: ${formatRupiah(catRem)}</span>
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = htmlOut || `<p class="text-xs text-army-500 italic text-center py-8">Tidak ada item RKAM yang sesuai dengan kata kunci pencarian.</p>`;
+    }
+
+    function exportRkamCSV() {
+      if (!canManageRkam()) return;
+      const headers = ["ID_RKAM", "Kategori", "No", "Uraian_Kegiatan", "Vol_Rencana", "Satuan", "Harga_Pagu", "Jumlah_Pagu", "Status_Terlaksana", "Vol_Realisasi", "Harga_Realisasi", "Jumlah_Realisasi", "Tanggal_Realisasi", "Catatan"];
+      const rows = appState.rkamItems.map(i => {
+        const pTot = (i.planVol || 0) * (i.planPrice || 0);
+        const aTot = i.done ? ((i.actualVol || 0) * (i.actualPrice || 0)) : 0;
+        return [
+          i.id, i.cat, i.no, `"${i.name.replace(/"/g, '""')}"`, i.planVol, `"${i.unit}"`,
+          i.planPrice, pTot, i.done ? "Sudah Terlaksana" : "Belum Terlaksana",
+          i.actualVol, i.actualPrice, aTot, i.realizedDate || "-", `"${(i.notes || "-").replace(/"/g, '""')}"`
+        ].join(",");
+      });
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "RKAM_Realisasi_Lab_IPA_2026_2027_MTs_Almaarif_01.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Ekspor RKAM Berhasil", "File CSV Realisasi RKAM 2026/2027 telah diunduh.", "success");
+    }
+
+    function printRkamReport() {
+      if (!canManageRkam()) return;
+      const sum = getRkamSummary();
+      const printWin = window.open("", "_blank", "width=1050,height=780");
+      if (!printWin) {
+        showToast("Pop-up Diblokir", "Izinkan pop-up pada browser untuk mencetak laporan RKAM.", "warning");
+        return;
+      }
+
+      const rowsHtml = appState.rkamItems.map(i => {
+        const pTot = (i.planVol || 0) * (i.planPrice || 0);
+        const aTot = i.done ? ((i.actualVol || 0) * (i.actualPrice || 0)) : 0;
+        return `
+          <tr>
+            <td style="border:1px solid #111; padding:5px; text-align:center;">${i.cat}.${i.no}</td>
+            <td style="border:1px solid #111; padding:5px;">${i.name}</td>
+            <td style="border:1px solid #111; padding:5px; text-align:center;">${i.planVol} ${i.unit}</td>
+            <td style="border:1px solid #111; padding:5px; text-align:right;">${formatRupiah(pTot)}</td>
+            <td style="border:1px solid #111; padding:5px; text-align:center;">${i.done ? "Terlaksana (" + (i.realizedDate || "-") + ")" : "Belum"}</td>
+            <td style="border:1px solid #111; padding:5px; text-align:right;">${i.done ? formatRupiah(aTot) : "-"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Laporan Realisasi RKAM Lab IPA 2026/2027</title>
+          <style>
+            @page { size: A4 portrait; margin: 14mm; }
+            body { font-family: 'Times New Roman', serif; color: #111; font-size: 9.5pt; }
+            .kop { display: flex; align-items: center; border-bottom: 3px double #111; padding-bottom: 8px; margin-bottom: 12px; }
+            .kop img { width: 58px; height: 58px; margin-right: 14px; }
+            .kop-text { flex: 1; text-align: center; }
+            .kop-text h2, .kop-text h3, .kop-text p { margin: 2px 0; }
+            table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+            th { border: 1px solid #111; background: #eef3eb; padding: 6px; text-align: center; }
+            .summary-box { margin-top: 12px; border: 1px solid #111; padding: 8px 12px; background: #f8faf7; }
+            .ttd-grid { display: flex; justify-content: space-between; margin-top: 28px; page-break-inside: avoid; }
+            .ttd-col { width: 42%; text-align: center; }
+          </style>
+        </head>
+        <body>
+          <div class="kop">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTsw5VqysQSQc2yV-LmAghfG-EIizAnTiYPsQ2TKARtg&s=10" alt="Logo" />
+            <div class="kop-text">
+              <h2>MADRASAH TSANAWIYAH ALMAARIF 01 SINGOSARI</h2>
+              <h3>LAPORAN REALISASI RENCANA KEGIATAN DAN ANGGARAN MADRASAH (RKAM)</h3>
+              <p>BAGIAN: LABORATORIUM IPA &amp; GREENHOUSE • TAHUN PELAJARAN 2026 - 2027</p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:7%;">Kode</th>
+                <th style="width:37%;">Uraian Jenis Kegiatan</th>
+                <th style="width:12%;">Volume</th>
+                <th style="width:15%;">Pagu Rencana</th>
+                <th style="width:14%;">Status</th>
+                <th style="width:15%;">Realisasi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="summary-box">
+            <strong>Ringkasan Saldo RKAM Lab IPA TP 2026/2027:</strong><br/>
+            Total Pagu Anggaran: <strong>${formatRupiah(sum.totalPagu)}</strong> &nbsp;|&nbsp;
+            Total Terealisasi: <strong>${formatRupiah(sum.totalSpent)}</strong> &nbsp;|&nbsp;
+            Sisa Anggaran Tersedia: <strong>${formatRupiah(sum.remaining)}</strong>
+          </div>
+
+          <div class="ttd-grid">
+            <div class="ttd-col">
+              <p>Mengetahui,<br/>Kepala Madrasah</p>
+              <div style="height:56px;"></div>
+              <p style="font-weight:bold; text-decoration:underline;">Dwi Retno Palupi, M.Pd.</p>
+              <p style="font-size:8.5pt;">NIP. 197704242005012003</p>
+            </div>
+            <div class="ttd-col">
+              <p>Singosari, ${new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}<br/>Kepala Laboratorium IPA</p>
+              <div style="height:56px;"></div>
+              <p style="font-weight:bold; text-decoration:underline;">${HEAD_LAB_NAME}</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+      setTimeout(() => { printWin.focus(); printWin.print(); }, 450);
+    }
+
     function resetAllDemoData() {
       localStorage.removeItem(STORAGE_KEY);
       appState = {
@@ -3530,11 +4400,13 @@ function doPost(e) {
         bookings: [],
         journals: [],
         k3Logs: [],
+        rkamItems: JSON.parse(JSON.stringify(INITIAL_RKAM_ITEMS)),
         users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
         galleryPhotos: JSON.parse(JSON.stringify(INITIAL_GALLERY_PHOTOS)),
         gasUrl: DEFAULT_GAS_URL
       };
       document.getElementById("gas-webapp-url").value = DEFAULT_GAS_URL;
+      syncFromCloud(false);
       refreshAllUI();
       showToast("Cache Lokal Direset", "Data lokal disegarkan kembali ke konfigurasi standar.", "info");
     }
@@ -3545,6 +4417,7 @@ function doPost(e) {
       populateJournalBookingDropdown();
       renderJournalList();
       renderToolsTable();
+      renderRkamBoard();
       renderReagentsTable();
       renderGallery();
       populateK3ToolDropdown();
