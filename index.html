@@ -347,6 +347,10 @@
             <i data-lucide="clipboard-pen" class="w-4 h-4"></i>
             <span>Form Peminjaman Ruang &amp; Alat</span>
           </button>
+          <button onclick="switchTab('journal')" data-nav="journal" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+            <i data-lucide="book-open-check" class="w-4 h-4"></i>
+            <span>Jurnal Pemakaian Lab</span>
+          </button>
           <button onclick="switchTab('inventory')" data-nav="inventory" class="nav-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
             <i data-lucide="microscope" class="w-4 h-4"></i>
             <span>Inventaris KIR &amp; Bahan</span>
@@ -379,6 +383,9 @@
         </button>
         <button onclick="switchTab('booking'); toggleMobileNav()" data-nav="booking" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
           <i data-lucide="clipboard-pen" class="w-4 h-4"></i> Form Peminjaman Ruang &amp; Alat
+        </button>
+        <button onclick="switchTab('journal'); toggleMobileNav()" data-nav="journal" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i> Jurnal Pemakaian Lab
         </button>
         <button onclick="switchTab('inventory'); toggleMobileNav()" data-nav="inventory" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-left">
           <i data-lucide="microscope" class="w-4 h-4"></i> Inventaris Alat (76 KIR) &amp; Bahan
@@ -913,6 +920,146 @@
         </div>
       </section>
 
+
+      <!-- ========================================================= -->
+      <!-- TAB 3B: JURNAL PEMAKAIAN LABORATORIUM IPA & GREENHOUSE    -->
+      <!-- ========================================================= -->
+      <section id="tab-journal" class="tab-section hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Form Isian Jurnal Pemakaian Lab -->
+          <div class="lg:col-span-5 bento-card rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="pb-4 border-b border-army-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-army-700">Buku Jurnal Harian • MTs Almaarif 01 Singosari</span>
+              <h2 class="text-xl font-extrabold text-army-900 mt-1">Isian Jurnal Pemakaian Lab &amp; Greenhouse</h2>
+              <p class="text-xs text-army-600 mt-1">Catat pelaksanaan praktikum, kehadiran peserta didik, pemakaian alat/bahan, dan kondisi ruangan pasca-kegiatan.</p>
+            </div>
+
+            <form id="journal-form" onsubmit="handleJournalSubmit(event)" class="space-y-4">
+              <!-- Pilih dari Booking Terverifikasi (Opsional) -->
+              <div class="p-3 rounded-xl bg-army-50 border border-army-200">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-army-800 mb-1">Isi Otomatis dari Jadwal Booking Terverifikasi (Opsional)</label>
+                <select id="journal-booking-ref" onchange="prefillJournalFromBooking()" class="w-full rounded-lg border border-army-300 bg-white px-3 py-2 text-xs text-army-900 outline-none focus:border-army-700">
+                  <option value="">-- Pilih Kode Booking atau Isi Manual di Bawah --</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-army-800 mb-1">Ruangan Digunakan *</label>
+                  <select id="journal-room" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700">
+                    <option value="Lab IPA">Laboratorium IPA</option>
+                    <option value="Greenhouse">Ruang Greenhouse</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-army-800 mb-1">Tanggal Pelaksanaan *</label>
+                  <input type="date" id="journal-date" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-army-800 mb-1">Jam Pelajaran (JP) *</label>
+                  <select id="journal-jp" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700">
+                    <option value="JP 1-2 (07.00 - 08.20)">JP 1-2 (07.00 - 08.20)</option>
+                    <option value="JP 3-4 (08.20 - 09.40)">JP 3-4 (08.20 - 09.40)</option>
+                    <option value="JP 5-6 (10.00 - 11.20)">JP 5-6 (10.00 - 11.20)</option>
+                    <option value="JP 7-8 (11.20 - 12.40)">JP 7-8 (11.20 - 12.40)</option>
+                    <option value="JP 9-10 (13.15 - 14.35)">JP 9-10 (13.15 - 14.35)</option>
+                    <option value="Sesi Ekskul / Sore (14.45 - 16.00)">Sesi Ekskul / Sore (14.45 - 16.00)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-army-800 mb-1">Kelas / Rombel / Unit *</label>
+                  <input type="text" id="journal-class" required placeholder="Contoh: 7A / Tim KIR" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-army-800 mb-1">Guru Pengampu / Penanggung Jawab *</label>
+                  <input type="text" id="journal-teacher" required placeholder="Nama Guru / Peminjam" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-army-900 outline-none focus:border-army-700" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-army-800 mb-1">Jml Siswa Hadir *</label>
+                  <input type="number" id="journal-students" min="1" max="60" value="32" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-center text-army-900 outline-none focus:border-army-700" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-army-800 mb-1">Materi / Judul Praktikum &amp; Kegiatan *</label>
+                <input type="text" id="journal-topic" required placeholder="Contoh: Pengamatan Sel Tumbuhan dengan Mikroskop" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-army-800 mb-1">Ringkasan Alat &amp; Bahan yang Digunakan *</label>
+                <textarea id="journal-resources" rows="2" required placeholder="Contoh: 7 Mikroskop Monokuler, Kaca Preparat, Alkohol 70% (20 ml)" class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-army-800 mb-1">Kondisi Ruang &amp; Alat Pasca-Kegiatan *</label>
+                <select id="journal-condition" required class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700">
+                  <option value="Bersih, Lengkap &amp; Baik">Bersih, Lengkap &amp; Baik (Tidak Ada Kerusakan)</option>
+                  <option value="Bersih, Ada Bahan Habis">Bersih, Ada Bahan Habis Pakai Terpakai</option>
+                  <option value="Ada Alat Rusak / Perlu Perbaikan">Ada Alat Rusak / Perlu Tindak Lanjut K3</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-army-800 mb-1">Catatan Evaluasi / Kendala Praktikum (Opsional)</label>
+                <textarea id="journal-notes" rows="2" placeholder="Catatan hasil praktikum atau kendala teknis selama kegiatan..." class="w-full rounded-xl border border-army-300 bg-white px-3 py-2 text-xs sm:text-sm text-army-900 outline-none focus:border-army-700"></textarea>
+              </div>
+
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-army-800 hover:bg-army-700 text-white text-xs sm:text-sm font-extrabold py-3 px-5 rounded-xl shadow-md transition">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Simpan Entri Jurnal Pemakaian Lab</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Daftar Rekap Jurnal Pemakaian Lab -->
+          <div class="lg:col-span-7 bento-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-army-100">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-army-700">Arsip Digital Administrasi</span>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-army-900">Rekap Jurnal Pemakaian Lab IPA &amp; Greenhouse</h3>
+                  <p class="text-xs text-army-600">Tersinkron ke tab <code class="bg-army-100 px-1 rounded text-army-900 font-semibold">Jurnal_Pemakaian_Lab</code> pada Google Sheets.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button onclick="exportJournalCSV()" class="inline-flex items-center gap-1.5 bg-army-100 hover:bg-army-200 text-army-900 border border-army-300 text-xs font-bold px-3 py-2 rounded-xl transition">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> CSV
+                  </button>
+                  <button onclick="printJournalReport()" class="inline-flex items-center gap-1.5 bg-army-800 hover:bg-army-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm transition">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Rekap Jurnal
+                  </button>
+                </div>
+              </div>
+
+              <!-- Filter Jurnal -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input type="text" id="search-journal" oninput="renderJournalList()" placeholder="Cari materi, guru, atau kelas..." class="sm:col-span-2 rounded-xl border border-army-300 bg-white px-3.5 py-2 text-xs text-army-900 outline-none focus:border-army-700" />
+                <select id="filter-journal-room" onchange="renderJournalList()" class="rounded-xl border border-army-300 bg-white px-3 py-2 text-xs text-army-900 outline-none focus:border-army-700">
+                  <option value="ALL">Semua Ruangan</option>
+                  <option value="Lab IPA">Lab IPA</option>
+                  <option value="Greenhouse">Greenhouse</option>
+                </select>
+              </div>
+
+              <!-- Tabel / Kartu Riwayat Jurnal -->
+              <div id="journal-records-container" class="space-y-3 max-h-[560px] overflow-y-auto pr-1">
+                <!-- Diisi dinamis oleh JS -->
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-army-100 flex items-center justify-between text-xs text-army-600">
+              <span>Total Entri Jurnal: <strong id="journal-total-count" class="text-army-900">0</strong> kegiatan</span>
+              <span>Kepala Lab: <strong class="text-army-900">Endik Irniawan, S.Pd.</strong></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ========================================================= -->
       <!-- TAB 4: INVENTARIS ALAT (76 KIR) & STOK BAHAN              -->
       <!-- ========================================================= -->
@@ -1221,6 +1368,16 @@ function doPost(e) {
         break;
       }
     }
+  }
+
+  if (payload.action === 'ADD_JOURNAL') {
+    var sheetJrn = ss.getSheetByName('Jurnal_Pemakaian_Lab');
+    if (!sheetJrn) {
+      sheetJrn = ss.insertSheet('Jurnal_Pemakaian_Lab');
+      sheetJrn.appendRow(['ID_Jurnal','Timestamp','ID_Booking','Ruangan','Tanggal','JP','Kelas','Guru_Pengampu','Jml_Siswa','Materi_Praktikum','Alat_dan_Bahan','Kondisi_Pasca','Catatan']);
+    }
+    var j = payload.journal;
+    sheetJrn.appendRow([j.id, j.timestamp, j.bookingId, j.room, "'" + j.date, "'" + j.jp, j.className, j.teacher, j.studentsCount, j.topic, j.resources, j.condition, j.notes]);
   }
 
   if (payload.action === 'ADD_K3') {
@@ -1553,13 +1710,15 @@ function doPost(e) {
       }
     };
 
-    const STORAGE_KEY = "lab_ipa_greenhouse_almaarif_2026_v2";
-    const SESSION_KEY = "lab_ipa_active_session_v2";
+    const STORAGE_KEY = "lab_ipa_greenhouse_almaarif_2026_v3";
+    const SESSION_KEY = "lab_ipa_active_session_v3";
+    const HEAD_LAB_NAME = "ENDIK IRNIAWAN, S.Pd.";
 
     let appState = {
       tools: JSON.parse(JSON.stringify(INITIAL_TOOLS_KIR)),
       reagents: JSON.parse(JSON.stringify(INITIAL_REAGENTS)),
       bookings: [],
+      journals: [],
       k3Logs: [],
       users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
       galleryPhotos: JSON.parse(JSON.stringify(INITIAL_GALLERY_PHOTOS)),
@@ -1692,6 +1851,7 @@ function doPost(e) {
           if (parsed.tools && parsed.tools.length === 76) appState.tools = parsed.tools;
           if (parsed.reagents) appState.reagents = parsed.reagents;
           if (parsed.bookings) appState.bookings = parsed.bookings;
+          if (parsed.journals) appState.journals = parsed.journals;
           if (parsed.k3Logs) appState.k3Logs = parsed.k3Logs;
           if (parsed.users && parsed.users.length > 0) {
             // Pastikan akun Kepala Lab selalu tersedia
@@ -1701,7 +1861,7 @@ function doPost(e) {
           if (parsed.galleryPhotos && parsed.galleryPhotos.length > 0) {
             appState.galleryPhotos = parsed.galleryPhotos;
           }
-          appState.gasUrl = parsed.gasUrl || DEFAULT_GAS_URL;
+          appState.gasUrl = (!parsed.gasUrl || (parsed.gasUrl === "https://script.google.com/macros/s/AKfycby0R22l7TWjMk3xt4mDiAnzBRC-AKbXWqLqkeahUi22pv2W38zs9KSU1Lr_cL9tMckFQg/exec" || parsed.gasUrl === "https://script.google.com/macros/s/AKfycbwtKCK2G63MxJJennUjY_8WcxsazRAOl2RLjvDbmxMyvqSSNZ1YNHau8aBXw42SbsR6/exec")) ? DEFAULT_GAS_URL : parsed.gasUrl;
         }
       } catch (e) {
         console.error("Gagal memuat state:", e);
@@ -1754,6 +1914,14 @@ function doPost(e) {
             });
             appState.bookings = Array.from(localMap.values());
           }
+          if (data && Array.isArray(data.journals)) {
+            const jMap = new Map(appState.journals.map(j => [j.id, j]));
+            data.journals.forEach(cj => {
+              if (!cj.id) return;
+              jMap.set(cj.id, { ...(jMap.get(cj.id) || {}), ...cj });
+            });
+            appState.journals = Array.from(jMap.values());
+          }
           if (data && Array.isArray(data.galleryPhotos) && data.galleryPhotos.length > 0) {
             appState.galleryPhotos = data.galleryPhotos;
           }
@@ -1779,7 +1947,7 @@ function doPost(e) {
         await fetch(url, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
       } catch (err) {
@@ -1925,6 +2093,10 @@ function doPost(e) {
       const bookTeacherInput = document.getElementById("book-teacher");
       if (bookTeacherInput) {
         bookTeacherInput.value = `${currentUser.fullName} (${currentUser.role})`;
+      }
+      const journalTeacherInput = document.getElementById("journal-teacher");
+      if (journalTeacherInput) {
+        journalTeacherInput.value = currentUser.fullName;
       }
 
       // Atur hak akses tampilan khusus Kepala Lab vs Pengguna Umum (Guru / Siswa / Tamu)
@@ -2122,6 +2294,11 @@ function doPost(e) {
                       <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Selesai &amp; Kembalikan
                     </button>
                   ` : ""}
+                  ${(b.status === "Disetujui" || b.status === "Dipinjam" || b.status === "Selesai") ? `
+                    <button onclick="printBookingForm('${b.id}')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-army-900 hover:bg-army-700 text-sage-light px-3.5 py-2 rounded-xl shadow-sm transition">
+                      <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Form Peminjaman
+                    </button>
+                  ` : ""}
                 </div>
               </div>
             `;
@@ -2182,6 +2359,16 @@ function doPost(e) {
               <p class="text-xs text-army-800 bg-army-50 px-3 py-2 rounded-xl border border-army-100">
                 <strong>Alat:</strong> ${toolsSummary}
               </p>
+              ${(b.status === "Disetujui" || b.status === "Dipinjam" || b.status === "Selesai") ? `
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                    <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Terverifikasi Kepala Lab — Siap Cetak
+                  </span>
+                  <button onclick="printBookingForm('${b.id}')" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-army-800 hover:bg-army-900 text-white px-3 py-1.5 rounded-lg shadow-sm transition">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Form Peminjaman
+                  </button>
+                </div>
+              ` : ""}
               ${headActionButtons}
             </div>
           `;
@@ -2637,7 +2824,190 @@ function doPost(e) {
     }
 
     function printLatestReceipt() {
-      window.print();
+      if (latestBooking) {
+        printBookingForm(latestBooking.id);
+      } else {
+        window.print();
+      }
+    }
+
+    // CETAK FORM PEMINJAMAN RESMI (DENGAN TANDA TANGAN PEMINJAM & KEPALA LAB)
+    function printBookingForm(bookingId) {
+      const b = appState.bookings.find(item => item.id === bookingId);
+      if (!b) {
+        showToast("Data Tidak Ditemukan", "Data peminjaman tidak ditemukan untuk dicetak.", "error");
+        return;
+      }
+
+      const borrowerClean = String(b.teacher || "").replace(/\s*\((Guru|Siswa|Tamu|Kepala Lab)\)\s*$/i, "").trim() || b.teacher;
+      const toolsRows = (b.tools && b.tools.length > 0)
+        ? b.tools.map((t, idx) => `
+            <tr>
+              <td style="border:1px solid #1f291b; padding:6px 8px; text-align:center;">${idx + 1}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px;">${t.id || '-'}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px;">${t.nama}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px; text-align:center;">${t.qty} Unit</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px; text-align:center;">Baik / Siap</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="5" style="border:1px solid #1f291b; padding:8px; text-align:center; color:#555;">Tidak ada peminjaman alat tambahan (Penggunaan Ruangan ${b.room || 'Lab IPA'})</td></tr>`;
+
+      const reagentsRows = (b.reagents && b.reagents.length > 0)
+        ? b.reagents.map((r, idx) => `
+            <tr>
+              <td style="border:1px solid #1f291b; padding:6px 8px; text-align:center;">${idx + 1}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px;">${r.id || '-'}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px;">${r.nama}</td>
+              <td style="border:1px solid #1f291b; padding:6px 8px; text-align:center;">${r.qty} ${r.satuan || ''}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="4" style="border:1px solid #1f291b; padding:8px; text-align:center; color:#555;">Tidak ada permintaan bahan habis pakai</td></tr>`;
+
+      const printWin = window.open("", "_blank", "width=900,height=750");
+      if (!printWin) {
+        showToast("Pop-up Diblokir", "Izinkan pop-up pada browser Anda untuk mencetak formulir peminjaman.", "warning");
+        return;
+      }
+
+      const todayFormatted = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Form Peminjaman ${b.id} - MTs Almaarif 01 Singosari</title>
+          <style>
+            @page { size: A4 portrait; margin: 16mm; }
+            body { font-family: 'Times New Roman', Times, serif; color: #111; line-height: 1.45; margin: 0; padding: 10px; }
+            .kop { display: flex; align-items: center; border-bottom: 3px double #111; padding-bottom: 10px; margin-bottom: 16px; }
+            .kop img { width: 68px; height: 68px; object-fit: contain; margin-right: 16px; }
+            .kop-text { text-align: center; flex: 1; }
+            .kop-text h2 { margin: 0; font-size: 15pt; letter-spacing: 0.5px; }
+            .kop-text h3 { margin: 2px 0; font-size: 13pt; }
+            .kop-text p { margin: 2px 0 0; font-size: 9.5pt; }
+            .title-box { text-align: center; margin: 14px 0 18px; }
+            .title-box h1 { margin: 0; font-size: 13pt; text-decoration: underline; text-transform: uppercase; }
+            .title-box p { margin: 3px 0 0; font-size: 10pt; font-weight: bold; }
+            .meta-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 10.5pt; }
+            .meta-table td { padding: 4px 6px; vertical-align: top; }
+            .section-title { font-size: 10.5pt; font-weight: bold; margin: 12px 0 6px; }
+            .data-table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 12px; }
+            .data-table th { border: 1px solid #1f291b; background: #eef3eb; padding: 6px 8px; text-align: left; }
+            .status-pill { display: inline-block; border: 1px solid #1f291b; padding: 2px 8px; font-weight: bold; font-size: 9.5pt; background: #f4f7f2; }
+            .notes-box { border: 1px solid #555; padding: 8px 10px; font-size: 9.5pt; margin-top: 10px; background: #fafafa; }
+            .sign-grid { display: flex; justify-content: space-between; margin-top: 34px; font-size: 10.5pt; page-break-inside: avoid; }
+            .sign-col { width: 44%; text-align: center; }
+            .sign-space { height: 68px; }
+            .sign-name { font-weight: bold; text-decoration: underline; }
+            @media print {
+              .no-print-bar { display: none !important; }
+            }
+          </style>
+        </head>
+        <body>
+          <div class="no-print-bar" style="background:#24301e; color:#fff; padding:10px 16px; border-radius:8px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; font-family:sans-serif; font-size:12px;">
+            <span>Pratinjau Dokumen Resmi Peminjaman Ruang &amp; Alat Lab IPA / Greenhouse</span>
+            <button onclick="window.print()" style="background:#9CAF88; color:#1f291b; border:none; padding:7px 14px; border-radius:6px; font-weight:bold; cursor:pointer;">Cetak / Simpan PDF</button>
+          </div>
+
+          <div class="kop">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTsw5VqysQSQc2yV-LmAghfG-EIizAnTiYPsQ2TKARtg&s=10" alt="Logo Madrasah" />
+            <div class="kop-text">
+              <h2>YAYASAN PENDIDIKAN ALMAARIF SINGOSARI</h2>
+              <h3>MADRASAH TSANAWIYAH ALMAARIF 01 SINGOSARI</h3>
+              <p><strong>LABORATORIUM IPA DAN GREENHOUSE</strong></p>
+              <p>Jl. Masjid No. 33 Singosari, Kab. Malang, Jawa Timur • Tahun Pelajaran 2026/2027</p>
+            </div>
+          </div>
+
+          <div class="title-box">
+            <h1>Formulir Peminjaman Ruang, Alat, dan Bahan Praktikum</h1>
+            <p>Nomor Registrasi: ${b.id}</p>
+          </div>
+
+          <table class="meta-table">
+            <tr>
+              <td style="width:28%;"><strong>Ruang yang Dipinjam</strong></td>
+              <td style="width:2%;">:</td>
+              <td style="width:70%;"><strong>${b.room || "Laboratorium IPA"}</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nama Peminjam</strong></td>
+              <td>:</td>
+              <td><strong>${borrowerClean}</strong> (${b.borrowerRole || "Guru"})</td>
+            </tr>
+            <tr>
+              <td><strong>Kelas / Rombel / Unit</strong></td>
+              <td>:</td>
+              <td>${b.className}</td>
+            </tr>
+            <tr>
+              <td><strong>Tanggal &amp; Jam Pelajaran</strong></td>
+              <td>:</td>
+              <td>${b.date} • ${b.jp}</td>
+            </tr>
+            <tr>
+              <td><strong>Judul Praktikum / Kegiatan</strong></td>
+              <td>:</td>
+              <td>${b.topic}</td>
+            </tr>
+            <tr>
+              <td><strong>Status Verifikasi</strong></td>
+              <td>:</td>
+              <td><span class="status-pill">${b.status}</span></td>
+            </tr>
+          </table>
+
+          <div class="section-title">A. Daftar Alat Praktikum yang Dipinjam</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:7%; text-align:center;">No</th>
+                <th style="width:16%;">Kode KIR</th>
+                <th style="width:45%;">Nama Alat</th>
+                <th style="width:16%; text-align:center;">Jumlah</th>
+                <th style="width:16%; text-align:center;">Kondisi</th>
+              </tr>
+            </thead>
+            <tbody>${toolsRows}</tbody>
+          </table>
+
+          <div class="section-title">B. Daftar Bahan Habis Pakai yang Digunakan</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:7%; text-align:center;">No</th>
+                <th style="width:18%;">Kode Bahan</th>
+                <th style="width:53%;">Nama Bahan</th>
+                <th style="width:22%; text-align:center;">Estimasi Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>${reagentsRows}</tbody>
+          </table>
+
+          <div class="notes-box">
+            <strong>Catatan Khusus &amp; Komitmen K3:</strong> ${b.notes || "-"}<br/>
+            Peminjam bertanggung jawab penuh menjaga kebersihan ruang ${b.room || "Lab IPA"}, merapikan kembali peralatan setelah praktikum selesai, dan melaporkan apabila terjadi kerusakan alat.
+          </div>
+
+          <div class="sign-grid">
+            <div class="sign-col">
+              <p>Mengetahui &amp; Menyetujui,<br/>Kepala Laboratorium IPA</p>
+              <div class="sign-space"></div>
+              <p class="sign-name">${HEAD_LAB_NAME}</p>
+            </div>
+            <div class="sign-col">
+              <p>Singosari, ${todayFormatted}<br/>Peminjam Ruang / Alat,</p>
+              <div class="sign-space"></div>
+              <p class="sign-name">${borrowerClean}</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+      setTimeout(() => { printWin.focus(); printWin.print(); }, 450);
     }
 
     // RENDER TABEL INVENTARIS KIR (76 ITEM) & BAHAN
@@ -2921,12 +3291,244 @@ function doPost(e) {
       copyTextFallback(code, "Kode Google Apps Script (Code.gs) berhasil disalin ke clipboard.");
     }
 
+
+    // =========================================================
+    // JURNAL PEMAKAIAN LABORATORIUM IPA & GREENHOUSE
+    // =========================================================
+    function populateJournalBookingDropdown() {
+      const sel = document.getElementById("journal-booking-ref");
+      if (!sel) return;
+      const verifiedBookings = appState.bookings.filter(b => b.status !== "Ditolak");
+      sel.innerHTML = `<option value="">-- Pilih Kode Booking atau Isi Manual di Bawah --</option>` +
+        verifiedBookings.slice().reverse().map(b =>
+          `<option value="${b.id}">${b.id} • ${b.room || "Lab IPA"} • ${b.date} (${b.className} - ${b.topic})</option>`
+        ).join("");
+    }
+
+    function prefillJournalFromBooking() {
+      const bId = document.getElementById("journal-booking-ref").value;
+      if (!bId) return;
+      const b = appState.bookings.find(item => item.id === bId);
+      if (!b) return;
+
+      document.getElementById("journal-room").value = b.room || "Lab IPA";
+      document.getElementById("journal-date").value = b.date || new Date().toISOString().split("T")[0];
+      const jpSel = document.getElementById("journal-jp");
+      if ([...jpSel.options].some(o => o.value === b.jp)) jpSel.value = b.jp;
+      document.getElementById("journal-class").value = b.className || "";
+      document.getElementById("journal-teacher").value = String(b.teacher || "").replace(/\s*\((Guru|Siswa|Tamu|Kepala Lab)\)\s*$/i, "").trim();
+      document.getElementById("journal-topic").value = b.topic || "";
+
+      const toolsText = (b.tools || []).map(t => `${t.nama} (${t.qty} unit)`).join(", ");
+      const reagentsText = (b.reagents || []).map(r => `${r.nama} (${r.qty} ${r.satuan || ""})`).join(", ");
+      const combinedRes = [toolsText, reagentsText].filter(Boolean).join("; ") || "Peralatan standar ruang " + (b.room || "Lab IPA");
+      document.getElementById("journal-resources").value = combinedRes;
+
+      showToast("Data Jadwal Dimuat", `Isian jurnal diisi otomatis dari kode booking ${b.id}.`, "info");
+    }
+
+    async function handleJournalSubmit(e) {
+      e.preventDefault();
+      const bookingRef = document.getElementById("journal-booking-ref").value || "-";
+      const room = document.getElementById("journal-room").value;
+      const date = document.getElementById("journal-date").value;
+      const jp = document.getElementById("journal-jp").value;
+      const className = document.getElementById("journal-class").value.trim();
+      const teacher = document.getElementById("journal-teacher").value.trim();
+      const studentsCount = parseInt(document.getElementById("journal-students").value, 10) || 0;
+      const topic = document.getElementById("journal-topic").value.trim();
+      const resources = document.getElementById("journal-resources").value.trim();
+      const condition = document.getElementById("journal-condition").value;
+      const notes = document.getElementById("journal-notes").value.trim() || "-";
+
+      const dateCompact = date.replace(/-/g, "");
+      const seq = String(appState.journals.length + 1).padStart(3, "0");
+      const journalId = `JRN-${dateCompact}-${seq}`;
+
+      const entry = {
+        id: journalId,
+        timestamp: new Date().toISOString().replace("T", " ").substring(0, 19),
+        bookingId: bookingRef,
+        room,
+        date,
+        jp,
+        className,
+        teacher,
+        studentsCount,
+        topic,
+        resources,
+        condition,
+        notes
+      };
+
+      appState.journals.push(entry);
+      saveState();
+
+      await syncToGoogleSheets({ action: "ADD_JOURNAL", journal: entry });
+
+      e.target.reset();
+      document.getElementById("journal-date").value = new Date().toISOString().split("T")[0];
+      if (currentUser) document.getElementById("journal-teacher").value = currentUser.fullName;
+      showToast("Jurnal Tersimpan", `Entri ${journalId} berhasil dicatat dan disinkronkan ke Google Sheets.`, "success");
+    }
+
+    function renderJournalList() {
+      const container = document.getElementById("journal-records-container");
+      const countEl = document.getElementById("journal-total-count");
+      if (!container) return;
+
+      const q = (document.getElementById("search-journal")?.value || "").toLowerCase().trim();
+      const roomFilter = document.getElementById("filter-journal-room")?.value || "ALL";
+
+      const filtered = appState.journals.filter(j => {
+        const matchRoom = roomFilter === "ALL" || (j.room || "Lab IPA") === roomFilter;
+        const matchQ = !q ||
+          String(j.topic).toLowerCase().includes(q) ||
+          String(j.teacher).toLowerCase().includes(q) ||
+          String(j.className).toLowerCase().includes(q) ||
+          String(j.id).toLowerCase().includes(q);
+        return matchRoom && matchQ;
+      });
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl border border-dashed border-army-300 bg-army-50/70">
+            <i data-lucide="book-open" class="w-8 h-8 text-army-600 mx-auto mb-2"></i>
+            <p class="text-sm font-bold text-army-900">Belum ada catatan jurnal pemakaian lab</p>
+            <p class="text-xs text-army-600 mt-1">Isi formulir di samping setiap selesai melaksanakan kegiatan praktikum di Lab IPA maupun Greenhouse.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.slice().reverse().map(j => {
+        const isGh = j.room === "Greenhouse";
+        const condBadge = String(j.condition).includes("Rusak")
+          ? "bg-rose-100 text-rose-800 border-rose-300"
+          : "bg-emerald-100 text-emerald-900 border-emerald-300";
+        return `
+          <div class="p-4 rounded-2xl border border-army-200 bg-white hover:border-army-500 transition space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] font-bold bg-army-100 text-army-900 px-2 py-0.5 rounded">${j.id}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${isGh ? "bg-emerald-700 text-white" : "bg-army-800 text-white"}">${j.room || "Lab IPA"}</span>
+                <span class="text-xs font-bold text-army-800 bg-sage-light/40 px-2.5 py-0.5 rounded-full">${j.className} (${j.studentsCount} Siswa)</span>
+                <span class="text-xs text-army-700 font-semibold">${j.date} • ${j.jp}</span>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${condBadge}">${j.condition}</span>
+            </div>
+            <h4 class="text-sm font-extrabold text-army-900">${j.topic}</h4>
+            <p class="text-xs text-army-700">Guru Pengampu: <strong>${j.teacher}</strong> ${j.bookingId && j.bookingId !== "-" ? `• Ref: <code class="bg-army-50 px-1 rounded">${j.bookingId}</code>` : ""}</p>
+            <p class="text-xs text-army-800 bg-army-50 px-3 py-2 rounded-xl border border-army-100">
+              <strong>Alat &amp; Bahan:</strong> ${j.resources}
+            </p>
+            ${j.notes && j.notes !== "-" ? `<p class="text-[11px] text-army-600 italic">Catatan: ${j.notes}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function exportJournalCSV() {
+      const headers = ["ID_Jurnal", "Tanggal", "Ruangan", "JP", "Kelas", "Guru_Pengampu", "Jml_Siswa", "Materi_Praktikum", "Alat_dan_Bahan", "Kondisi_Pasca", "Catatan"];
+      const rows = appState.journals.map(j => [
+        j.id, j.date, `"${j.room}"`, `"${j.jp}"`, `"${j.className}"`, `"${j.teacher}"`,
+        j.studentsCount, `"${j.topic}"`, `"${j.resources}"`, `"${j.condition}"`, `"${j.notes || "-"}"`
+      ].join(","));
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("
+");
+      const link = document.createElement("a");
+      link.setAttribute("href", encodeURI(csvContent));
+      link.setAttribute("download", "Jurnal_Pemakaian_Lab_IPA_Greenhouse_MTs_Almaarif_01.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Ekspor Jurnal Berhasil", "File CSV Jurnal Pemakaian Lab telah diunduh.", "success");
+    }
+
+    function printJournalReport() {
+      const printWin = window.open("", "_blank", "width=1000,height=750");
+      if (!printWin) {
+        showToast("Pop-up Diblokir", "Izinkan pop-up browser untuk mencetak rekap jurnal.", "warning");
+        return;
+      }
+      const rowsHtml = appState.journals.length > 0
+        ? appState.journals.map((j, i) => `
+            <tr>
+              <td style="border:1px solid #111; padding:5px; text-align:center;">${i + 1}</td>
+              <td style="border:1px solid #111; padding:5px;">${j.date}<br/><small>${j.jp}</small></td>
+              <td style="border:1px solid #111; padding:5px;">${j.room}<br/><strong>${j.className}</strong> (${j.studentsCount} siswa)</td>
+              <td style="border:1px solid #111; padding:5px;">${j.teacher}</td>
+              <td style="border:1px solid #111; padding:5px;"><strong>${j.topic}</strong><br/><small>Alat/Bahan: ${j.resources}</small></td>
+              <td style="border:1px solid #111; padding:5px;">${j.condition}</td>
+            </tr>
+          `).join("")
+        : `<tr><td colspan="6" style="border:1px solid #111; padding:10px; text-align:center;">Belum ada entri jurnal pemakaian laboratorium.</td></tr>`;
+
+      const todayStr = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Rekap Jurnal Pemakaian Lab IPA & Greenhouse</title>
+          <style>
+            @page { size: A4 landscape; margin: 14mm; }
+            body { font-family: 'Times New Roman', serif; color: #111; font-size: 10pt; }
+            .kop { display: flex; align-items: center; border-bottom: 3px double #111; padding-bottom: 8px; margin-bottom: 14px; }
+            .kop img { width: 60px; height: 60px; margin-right: 14px; }
+            .kop-text { flex: 1; text-align: center; }
+            .kop-text h2, .kop-text h3, .kop-text p { margin: 2px 0; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th { border: 1px solid #111; background: #eef3eb; padding: 6px; text-align: left; }
+            .ttd { margin-top: 28px; display: flex; justify-content: flex-end; }
+            .ttd-box { width: 280px; text-align: center; }
+          </style>
+        </head>
+        <body>
+          <div class="kop">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTsw5VqysQSQc2yV-LmAghfG-EIizAnTiYPsQ2TKARtg&s=10" alt="Logo" />
+            <div class="kop-text">
+              <h2>MADRASAH TSANAWIYAH ALMAARIF 01 SINGOSARI</h2>
+              <h3>JURNAL PEMAKAIAN LABORATORIUM IPA DAN GREENHOUSE</h3>
+              <p>Jl. Masjid No. 33 Singosari, Malang • Tahun Pelajaran 2026/2027</p>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:4%; text-align:center;">No</th>
+                <th style="width:15%;">Tanggal &amp; Jam</th>
+                <th style="width:15%;">Ruang &amp; Kelas</th>
+                <th style="width:18%;">Guru Pengampu</th>
+                <th style="width:33%;">Materi Praktikum &amp; Alat/Bahan</th>
+                <th style="width:15%;">Kondisi Pasca</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="ttd">
+            <div class="ttd-box">
+              <p>Singosari, ${todayStr}<br/>Kepala Laboratorium IPA,</p>
+              <div style="height:60px;"></div>
+              <p style="font-weight:bold; text-decoration:underline;">${HEAD_LAB_NAME}</p>
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+      setTimeout(() => { printWin.focus(); printWin.print(); }, 450);
+    }
+
     function resetAllDemoData() {
       localStorage.removeItem(STORAGE_KEY);
       appState = {
         tools: JSON.parse(JSON.stringify(INITIAL_TOOLS_KIR)),
         reagents: JSON.parse(JSON.stringify(INITIAL_REAGENTS)),
         bookings: [],
+        journals: [],
         k3Logs: [],
         users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
         galleryPhotos: JSON.parse(JSON.stringify(INITIAL_GALLERY_PHOTOS)),
@@ -2940,6 +3542,8 @@ function doPost(e) {
     function refreshAllUI() {
       renderDashboard();
       selectWeek(currentWeek);
+      populateJournalBookingDropdown();
+      renderJournalList();
       renderToolsTable();
       renderReagentsTable();
       renderGallery();
@@ -2958,8 +3562,11 @@ function doPost(e) {
       const bookDateInput = document.getElementById("book-date");
       if (bookDateInput) bookDateInput.value = isoH2;
 
+      const todayIso = new Date().toISOString().split("T")[0];
       const k3DateInput = document.getElementById("k3-date");
-      if (k3DateInput) k3DateInput.value = new Date().toISOString().split("T")[0];
+      if (k3DateInput) k3DateInput.value = todayIso;
+      const journalDateInput = document.getElementById("journal-date");
+      if (journalDateInput) journalDateInput.value = todayIso;
 
       const gasInput = document.getElementById("gas-webapp-url");
       if (gasInput) gasInput.value = appState.gasUrl || DEFAULT_GAS_URL;
